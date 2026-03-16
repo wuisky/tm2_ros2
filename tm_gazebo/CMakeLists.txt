@@ -1,6 +1,10 @@
 cmake_minimum_required(VERSION 3.22)
 project(tm_gazebo)
 
+# /usr/local を無視し、システム標準 (/usr) を優先的に探す設定
+set(CMAKE_IGNORE_PATH /usr/local/lib /usr/local/include /usr/local/lib/cmake/protobuf)
+set(Protobuf_DIR /usr/lib/x86_64-linux-gnu/cmake/protobuf) # Ubuntuの標準パスを直接指定
+
 # Default to C99
 if(NOT CMAKE_C_STANDARD)
   set(CMAKE_C_STANDARD 99)
